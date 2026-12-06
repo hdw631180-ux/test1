@@ -90,6 +90,23 @@ input{font-size:16px}.step{padding:16px 0}.row{padding:16px 14px}.row .p{font-si
 }
 @media(max-width:520px){.why{grid-template-columns:1fr}.cn{font-size:1.05rem}.trust{gap:10px}.st{gap:6px;font-size:.68rem}.st i{width:12px}}
 @media(hover:none){.row:hover{padding-left:14px}.chips .row:hover{padding-left:20px}.btn:hover{transform:none;box-shadow:none}}
+/* ---- Liquid glass ---- */
+:root{--g1:rgba(255,255,255,.62);--g2:rgba(255,255,255,.2);--gb:rgba(255,255,255,.75);--gs:rgba(16,40,107,.28)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--g1:rgba(255,255,255,.16);--g2:rgba(255,255,255,.04);--gb:rgba(255,255,255,.2);--gs:rgba(0,0,0,.55)}}
+:root[data-theme="dark"]{--g1:rgba(255,255,255,.16);--g2:rgba(255,255,255,.04);--gb:rgba(255,255,255,.2);--gs:rgba(0,0,0,.55)}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;filter:blur(30px);background:radial-gradient(40% 35% at 15% 20%,#86b6f0aa,transparent 70%),radial-gradient(35% 30% at 85% 35%,#1f4fc45a,transparent 70%),radial-gradient(40% 35% at 60% 85%,#a9cdf5aa,transparent 70%);animation:fl 22s ease-in-out infinite alternate}
+@keyframes fl{to{transform:translate(4%,3%) scale(1.12)}}
+.pp{background:radial-gradient(40% 35% at 15% 20%,#86b6f0aa,transparent 70%),radial-gradient(35% 30% at 85% 70%,#1f4fc455,transparent 70%),var(--bg)}
+nav,.side,.ppr,#ppb,.row,.why div,.how div,input:not([type=checkbox]){background:linear-gradient(135deg,var(--g1),var(--g2));-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border:1px solid var(--gb);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.08),0 18px 36px -22px var(--gs)}
+nav{top:calc(10px + env(safe-area-inset-top,0px));left:4vw;right:4vw;padding:10px 20px;border-radius:999px;mix-blend-mode:normal;color:var(--ink)}
+.side,.ppr,#ppb,.row,.why div,.how div{border-radius:22px}.row{margin-bottom:10px}.chips .row{margin:0;border-radius:999px}
+input:not([type=checkbox]){border-radius:14px}.sum{border-top:1px solid var(--line)}
+.why{border:0;gap:14px}.why div{padding:22px}.how{border:0;gap:14px}.how div{margin:0;padding:24px}.step{border-top:1px solid var(--line)}.step>h3 em{border-radius:50%}
+.btn{border-radius:999px;border:1px solid rgba(255,255,255,.75);background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,0) 55%),var(--lime);box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -2px 6px rgba(16,40,107,.18),0 14px 28px -12px rgba(31,79,196,.75)}
+.btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -2px 6px rgba(16,40,107,.18),0 20px 34px -12px rgba(31,79,196,.85)}
+.kick{border-radius:999px;border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 1px #fff}
+@media(max-width:860px){nav{left:3vw;right:3vw;padding:8px 14px}nav,.side,.ppr,#ppb,.row,.why div,.how div,input:not([type=checkbox]){-webkit-backdrop-filter:blur(12px) saturate(160%);backdrop-filter:blur(12px) saturate(160%)}.how div{border:1px solid var(--gb)}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
 </style>
 </head>
 <body>
